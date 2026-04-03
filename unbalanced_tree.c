@@ -29,31 +29,28 @@ void insert_new_node(struct Leaf** head, struct Leaf* node, int (*cmp_f)(void* l
 
     struct Leaf* tmp = *head;
 
-    while (tmp->left_node != NULL & tmp->right_node != NULL){
+    while (1){
 
-        if (cmp_f(tmp->data, node->data) != 0){
-            if (tmp->left_node == NULL){
-                tmp->left_node = node;
+        if (cmp_f(tmp->data, node->data) == 0){
+            if (tmp->left_node != NULL){
+                tmp = tmp->left_node;
+                continue;
             }
             else{
-               tmp = tmp->left_node; 
+               tmp->left_node = node;
+               return; 
             }
         }
         else{
-            if (tmp->right_node == NULL){
-                tmp->right_node = node;
+            if (tmp->right_node != NULL){
+                tmp = tmp->right_node;
+                continue;
             }
             else{
-                tmp = tmp->right_node;
+                tmp->right_node = node;
+                return;
             }
         }
-    }
-
-    if (cmp_f(tmp->data, node->data) != 0){
-        tmp->left_node = node; 
-    }
-    else{
-        tmp->right_node = node;        
     }
 
 }
